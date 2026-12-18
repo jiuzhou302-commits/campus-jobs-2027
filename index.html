@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027届秋招补录与在招岗位追踪表（截至2026-12-18 CST）</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f9fafb;
+  --surface-hover: #f1f5f9;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+  --primary: #1d4ed8;
+  --primary-bg: #eff6ff;
+  --primary-border: #bfdbfe;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --warn: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --ok: #047857;
+  --ok-bg: #ecfdf5;
+  --ok-border: #a7f3d0;
+  --chip-bg: #f3f4f6;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.03);
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e14;
+    --surface: #131822;
+    --surface-alt: #171d29;
+    --surface-hover: #1e2636;
+    --border: #252f41;
+    --border-strong: #334155;
+    --text: #f3f4f6;
+    --text-muted: #cbd5e1;
+    --text-subtle: #94a3b8;
+    --primary: #60a5fa;
+    --primary-bg: #172554;
+    --primary-border: #1e40af;
+    --danger: #fca5a5;
+    --danger-bg: #3b1219;
+    --danger-border: #7f1d1d;
+    --warn: #fcd34d;
+    --warn-bg: #362506;
+    --warn-border: #78350f;
+    --ok: #6ee7b7;
+    --ok-bg: #062b22;
+    --ok-border: #065f46;
+    --chip-bg: #1e2636;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+[data-theme="dark"] {
+  --bg: #0b0e14;
+  --surface: #131822;
+  --surface-alt: #171d29;
+  --surface-hover: #1e2636;
+  --border: #252f41;
+  --border-strong: #334155;
+  --text: #f3f4f6;
+  --text-muted: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --primary: #60a5fa;
+  --primary-bg: #172554;
+  --primary-border: #1e40af;
+  --danger: #fca5a5;
+  --danger-bg: #3b1219;
+  --danger-border: #7f1d1d;
+  --warn: #fcd34d;
+  --warn-bg: #362506;
+  --warn-border: #78350f;
+  --ok: #6ee7b7;
+  --ok-bg: #062b22;
+  --ok-border: #065f46;
+  --chip-bg: #1e2636;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+@media (min-width: 768px) {
+  .container { padding: 36px 24px 64px; }
+}
+
+/* Header */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero h1 {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  .hero h1 { font-size: 26px; }
+}
+.hero-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-btn:hover { background: var(--surface-hover); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+@media (min-width: 640px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.stat-num {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.stat-num.urgent { color: var(--danger); }
+.stat-num.primary { color: var(--primary); }
+.stat-label {
+  font-size: 12px;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (min-width: 820px) {
+  .controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 440px;
+}
+.search-input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 12px 9px 36px;
+  font-size: 14px;
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-subtle);
+  pointer-events: none;
+  font-size: 14px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover { background: var(--surface-hover); color: var(--text); }
+.filter-btn.active {
+  background: var(--primary-bg);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+.count-bar {
+  font-size: 13px;
+  color: var(--text-subtle);
+  margin: 0 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+.badge-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+.badge-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-border);
+}
+.badge-neutral {
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.badge-primary {
+  background: var(--primary-bg);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+.tag-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--primary-bg);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  vertical-align: middle;
+}
+.countdown {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-subtle);
+}
+.countdown.is-danger { color: var(--danger); font-weight: 600; }
+.countdown.is-warn { color: var(--warn); font-weight: 600; }
+
+/* Desktop Table */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 960px;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+  z-index: 2;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s ease;
+}
+tbody tr:nth-child(even) { background: var(--surface-alt); }
+tbody tr:hover { background: var(--surface-hover); }
+tbody tr:last-child { border-bottom: 0; }
+tbody td {
+  padding: 12px 12px;
+  vertical-align: top;
+}
+td.col-deadline { min-width: 148px; white-space: nowrap; }
+td.col-company { min-width: 165px; font-weight: 600; }
+td.col-type { min-width: 128px; color: var(--text-muted); }
+td.col-role { min-width: 225px; }
+td.col-loc { min-width: 112px; color: var(--text-muted); }
+td.col-batch { min-width: 104px; white-space: nowrap; }
+td.col-link { min-width: 98px; white-space: nowrap; }
+
+.apply-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--primary-bg);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.apply-link:hover { filter: brightness(0.95); }
+.empty-cell { color: var(--text-subtle); font-size: 12.5px; }
+
+/* Mobile Cards */
+.cards-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.job-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  box-shadow: var(--shadow);
+}
+.job-card.is-urgent { border-left: 4px solid var(--danger); }
+.job-card.is-soon { border-left: 4px solid var(--warn); }
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.card-co {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.card-role {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 768px) {
+  .table-card { display: none; }
+  .cards-wrap { display: flex; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-subtle);
+  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Footer note */
+.footer-note {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+.footer-note h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.footer-note p { margin: 0 0 6px; }
+.footer-note p:last-child { margin-bottom: 0; }
+.footer-note code {
+  background: var(--chip-bg);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>2027届秋招补录与在招岗位追踪表</h1>
+        <p class="hero-sub">截至 <strong>2026 年 12 月 18 日 10:27 CST</strong>（12月17日 18:27 PST）手动核验更新（本次新增 4 条，累计新增 30 条）· 聚焦产品、运营、供应链、采购、管培生及央国企/金融非技术岗</p>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色模式">切换主题</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num primary" id="statTotal">72</div>
+        <div class="stat-label">核验在招/滚动条目</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statHard">42</div>
+        <div class="stat-label">有明确截止日期</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statRolling">30</div>
+        <div class="stat-label">招满即止 / 补录</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num urgent" id="statUrgent">9</div>
+        <div class="stat-label">12月22日前截止（紧迫）</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>投递提醒：</strong>标注「招满即止」及「补录尾声」的岗位名额随时扣减下线，建议尽早投递；「投递链接」仅保留已核验的官网网申入口或公告页，无公开直达链接的单元格已留空，不作猜测或拼接。本页完全离线可用。
+    </div>
+  </header>
+
+  <section class="controls" aria-label="筛选与搜索">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input type="search" id="searchInput" class="search-input" placeholder="搜索公司、岗位、城市、行业（如：供应链、AI运营、北京）">
+    </div>
+    <div class="filters" role="group" aria-label="快捷筛选">
+      <button type="button" class="filter-btn active" data-filter="all">全部 (72)</button>
+      <button type="button" class="filter-btn" data-filter="new">累计新增 (30)</button>
+      <button type="button" class="filter-btn" data-filter="hard">有明确截止 (42)</button>
+      <button type="button" class="filter-btn" data-filter="rolling">招满即止 / 补录 (30)</button>
+      <button type="button" class="filter-btn" data-filter="dec">12月内截止 (25)</button>
+      <button type="button" class="filter-btn" data-filter="haslink">仅看有链接</button>
+    </div>
+  </section>
+
+  <div class="count-bar">
+    <span id="resultCount">当前显示 72 条记录</span>
+    <span>排序规则：明确截止由早到晚 → 招满即止 / 滚动招聘</span>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>截止时间</th>
+            <th>公司名称</th>
+            <th>行业/性质</th>
+            <th>目标岗位</th>
+            <th>工作地点</th>
+            <th>投递对象/批次</th>
+            <th>投递链接</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cards-wrap" id="cardsWrap"></div>
+  <div class="empty-state" id="emptyState" hidden>未找到匹配的岗位，请尝试清空搜索词或切换筛选条件。</div>
+
+  <footer class="footer-note">
+    <h2>核验备注与已过主截止提醒</h2>
+    <p><strong>本次手动刷新（+4 条，2026-12-18 10:27 CST）：</strong>新增 moodytiger（2026-12-31 截止）、报喜鸟凤凰国际「寰羽计划」（2027-03-31 截止/滚动，汇总卡标 2027-01-09）、涂鸦智能「新芽计划」（2027-06-30 截止）、拼多多出海业务急招（物流运营/HR管培生）。另提示：<strong>江铜国际贸易（12:00 CST）、辽宁陆海联能供应链、融通基金</strong>均于<strong>今天（2026-12-18）截止</strong>，暂保留提醒抓紧投递。</p>
+    <p><strong>上轮定时刷新（+5 条，2026-12-17 09:47 PST）：</strong>新增民航华北空管局（2026-12-22 截止）、李宁集团（2026-12-31 截止）、浙江省旅游投资集团（2027-01-08 截止）、迪卡侬（秋招补录）、京东物流（JDS新星计划，持续热招）。</p>
+    <p><strong>上轮刷新（+3 条）：</strong>新增河南城市发展投资有限公司（2026-12-28 截止）、中国北京同仁堂（集团）有限责任公司（2026-12-31 截止，招满即止）、EX.IO（NEO智能经济，2027-01-15 截止）。</p>
+    <p><strong>此前扩容（+18 条）：</strong>融通基金、字节跳动（AI产品/治理运营补录）、美团、蔚来、水滴公司、优衣库（全球供应链管培）、扬腾创新、中国信科集团、中国建筑基础设施事业部、河南豫能控股、南京水务集团、海信集团华东大区、新疆水利水电勘测设计院、虎牙、TapTap、群核科技、双汇、合景悠活。列表标注 <span class="tag-new" style="margin-left:0">新增</span> 便于快速定位。</p>
+    <p><strong>邮箱直投项目：</strong>投保基金公司 <code>hr@sipf.com.cn</code>；瓦特曼智能 <code>hr@wattman.cn</code>；南京水务集团 <code>njswrzb@163.com</code>；TapTap（心动网络）<code>liyue@xd.com</code>。</p>
+    <p><strong>已核验过期未纳入主表：</strong>中国银联总公司（2026-12-16 24:00 截止）、捷豹路虎采购管培生（2026-11-23 截止）、凡岛（2026-10-10 截止）、亚飞集团（2026-11-18 截止）、国药集团上海医疗器械（2026-11-30 截止）、百事集团供应链管培（2026-10-18 截止）；友邦资讯科技 AIA Digital+ 聚合页标 2027-01-19，正文含往届字段，请以官方入口为准。</p>
+  </footer>
+</div>
+
+<script>
+const JOBS = [
+  { deadline: '2026-12-18 12:00', dateKey: '2026-12-18', kind: 'hard', urgent: 'high', isNew: false, company: '江铜国际贸易有限公司（江铜集团）', type: '地方国企/贸易供应链', role: '有色金属贸易、供应链管理相关（1人）', loc: '上海', batch: '27届第一批校招', linkText: '公告页', url: 'https://www.gaoxiaojob.com/announcement/detail/450728.html' },
+  { deadline: '2026-12-18', dateKey: '2026-12-18', kind: 'hard', urgent: 'high', isNew: false, company: '辽宁陆海联能供应链有限公司', type: '地方国企/供应链', role: '招标采购专员、物流管理、仓储、质控、销售专员（10人）', loc: '沈阳', batch: '27届秋招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/liaoning-luhai-supply-chain-shenyang-autumn-23354-6af89b/' },
+  { deadline: '2026-12-18', dateKey: '2026-12-18', kind: 'hard', urgent: 'high', isNew: true, company: '融通基金管理有限公司（中国诚通实控）', type: '央企/公募基金', role: '管培生（深/港）、固收/行业研究员、机构/零售销售经理（共13人，硕研+）', loc: '深圳/北京/香港/上海', batch: '27届校招', linkText: '官方网申', url: 'https://ccthr8.zhiye.com/campus/jobs?queryId=0816cdb8-c23c-4b6b-9738-9e048041df03' },
+  { deadline: '2026-12-20 24:00', dateKey: '2026-12-20', kind: 'hard', urgent: 'high', isNew: false, company: '银联国际', type: '央国企/金融科技', role: '产品、运营、市场、风控类（每人限报2类）', loc: '上海/海外等', batch: '27届校招', linkText: '官方网申', url: 'https://unionpayintl.zhaopin.com' },
+  { deadline: '2026-12-20', dateKey: '2026-12-20', kind: 'hard', urgent: 'high', isNew: true, company: '字节跳动', type: '互联网/大厂', role: 'AI治理产品运营（TikTok直播）、LLM产品运营经理、内容治理平台产品', loc: '北京等', batch: '27届补录', linkText: '官方网申', url: 'https://jobs.bytedance.com/campus' },
+  { deadline: '2026-12-21 17:00', dateKey: '2026-12-21', kind: 'hard', urgent: 'high', isNew: false, company: '江西省建工集团有限责任公司', type: '地方国企/建筑工程', role: '综合管理、职能及工程管理类（36人）', loc: '南昌/赣州/全国/海外', batch: '27届第一批', linkText: '江西人才网', url: 'https://www.jxrcfw.com/exam/list' },
+  { deadline: '2026-12-22 17:00', dateKey: '2026-12-22', kind: 'hard', urgent: 'high', isNew: false, company: '浙江新和成股份有限公司', type: '民企上市/化工生物', role: '设备/原料采购专员（新未来计划·供应链方向）', loc: '绍兴等', batch: '27届秋招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/nhu-2027-procurement-supply-chain-13638-639ef2/' },
+  { deadline: '2026-12-22 18:00', dateKey: '2026-12-22', kind: 'hard', urgent: 'high', isNew: false, company: '河南国有资本运营集团（方舟计划）', type: '地方国企/资本运营', role: '投资/运营/职能类（9个岗位共13人，硕研+）', loc: '郑州/新乡/成都', batch: '方舟计划校招', linkText: '公告页', url: 'https://www.gaoxiaojob.com/announcement/detail/452217.html' },
+  { deadline: '2026-12-22', dateKey: '2026-12-22', kind: 'hard', urgent: 'high', isNew: true, company: '民航华北空管局', type: '事业单位/民航交通', role: '财务岗、基建岗、通导气象机务岗、气象预报观测岗（28人，本科及以上）', loc: '北京/天津/河北/山西/内蒙古', batch: '27届应届毕业生', url: 'https://job.lzu.edu.cn/html/74/article/2026/95140.html' },
+  { deadline: '2026-12-25 24:00', dateKey: '2026-12-25', kind: 'hard', urgent: 'mid', isNew: true, company: '南京水务集团', type: '地方国企/公用事业', role: '投融资、产业经济、企业管理、财务管理等（本科+，邮箱投递）', loc: '南京', batch: '27年度校招', linkText: '公告页', url: 'https://m.nj.bendibao.com/job/184720.shtm' },
+  { deadline: '2026-12-27', dateKey: '2026-12-27', kind: 'hard', urgent: 'mid', isNew: false, company: '诺和诺德（中国）', type: '外企/跨国医药', role: '国际管理培训生 IGP（IO Business Graduate）', loc: '北京/全球轮岗', batch: '27届管培', linkText: '官方网申', url: 'https://www.novonordisk.com/careers/early-career-programmes/graduate/international-operations-business.html' },
+  { deadline: '2026-12-28', dateKey: '2026-12-28', kind: 'hard', urgent: 'mid', isNew: true, company: '河南豫能控股股份有限公司', type: '地方国企上市/能源', role: '会计/财务管理、经济、工商管理等综合能源方向', loc: '河南多地', batch: '27届校招', linkText: '官方网申', url: 'https://hnic.hotjob.cn' },
+  { deadline: '2026-12-28', dateKey: '2026-12-28', kind: 'hard', urgent: 'mid', isNew: true, company: '河南城市发展投资有限公司', type: '地方国企/城投基建', role: '能源/电气/土木/交通/计算机等综合及基础设施建设运营类（22人）', loc: '鹤壁/安阳/许昌/南阳/濮阳', batch: '27届校招', url: 'https://hnic.hotjob.cn' },
+  { deadline: '2026-12-28', dateKey: '2026-12-28', kind: 'hard', urgent: 'mid', isNew: false, company: '大河纸业（河南投资集团控股）', type: '地方国企/制造造纸', role: '综合管理等', loc: '河南多地', batch: '27届秋招', linkText: '', url: '' },
+  { deadline: '2026-12-28', dateKey: '2026-12-28', kind: 'hard', urgent: 'mid', isNew: false, company: '河南颐城控股有限公司', type: '地方国企/综合控股', role: '管培生、调度管理、数字智能', loc: '郑州/鹤壁/南阳/全国', batch: '27届秋招', linkText: '', url: '' },
+  { deadline: '2026-12-28', dateKey: '2026-12-28', kind: 'hard', urgent: 'mid', isNew: false, company: '城发环境股份有限公司', type: '上市/环保', role: '综合管理、调度管理', loc: '鹤壁/义马/南阳', batch: '27届校招', linkText: '', url: '' },
+  { deadline: '2026-12-30 24:00', dateKey: '2026-12-30', kind: 'hard', urgent: 'none', isNew: false, company: '成方金融信息技术服务有限公司', type: '央国企/金融科技', role: '综合/业务及科技类（校招45人）', loc: '北京/上海/贵阳', batch: '27年度校招', linkText: '', url: '' },
+  { deadline: '2026-12-30', dateKey: '2026-12-30', kind: 'hard', urgent: 'none', isNew: true, company: '新疆水利水电勘测设计研究院', type: '国企/工程勘测', role: '勘测设计/综合职能类（综合年收入15–25W）', loc: '新疆等', batch: '27届校招', linkText: '公告页', url: 'https://www.sohu.com/a/1106367979_121106842' },
+  { deadline: '2026-12-31 17:30', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: false, company: '肇庆市城建投资开发集团有限公司', type: '地方国企/城投', role: '综合管理/职能类', loc: '肇庆', batch: '27届秋招', linkText: '', url: '' },
+  { deadline: '2026-12-31 23:59', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: false, company: '中铝财务有限责任公司（中铝集团）', type: '央企/非银金融', role: '外汇/资金计划与融资/结算/风险管理主管（4人，硕）', loc: '北京西城', batch: '27届校招', linkText: '国聘官网', url: 'https://chinalco2027.iguopin.com/notice' },
+  { deadline: '2026-12-31 24:00', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: false, company: '西藏银行', type: '地方金融/银行', role: '金融科技/业务相关（12人）', loc: '拉萨等', batch: '27届校招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/xizang-bank-2027-campus-fintech-23098-3c873e/' },
+  { deadline: '2026-12-31', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: true, company: '水滴公司', type: '互联网/保险科技', role: 'AI内容运营（9–12k·16薪，本科）、小红书内容运营（AI方向）', loc: '北京朝阳', batch: '27届校招', linkText: '官方网申', url: 'https://jobs.waterdrop-inc.com/campus' },
+  { deadline: '2026-12-31', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: true, company: '中国北京同仁堂（集团）有限责任公司', type: '地方国企/中医药健康', role: '管理培训生、市场与品牌/产品运营专员、供应链（药品仓储物流）、跨境商务拓展、财务/合规/法务', loc: '北京/全国', batch: '27届秋招（招满即止）', url: 'https://www.tongrentang.com/menu54/newsDetail/82b5047d6ea247eb9cfe85de08700753.html' },
+  { deadline: '2026-12-31', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: true, company: '李宁集团', type: '港股上市/消费运动品牌', role: '宁锐星管培生（产品规划/供应链/商品/品牌营销/电商运营/经营分析/HR/财务）、宁聚星零售管培生', loc: '北京/上海/南宁/深圳/广州/杭州等', batch: '27届秋招', url: 'https://lining.hotjob.cn/' },
+  { deadline: '2026-12-31', dateKey: '2026-12-31', kind: 'hard', urgent: 'none', isNew: true, company: 'moodytiger', type: '民企/消费运动品牌', role: '产品企划/商品管理、电商运营（天猫/京东/独立站/抖音/亚马逊）、品牌市场（产品营销/品牌内容策划/AI内容创作）、零售运营、财务/HR', loc: '深圳/香港/上海/北京/成都', batch: '27届校园招聘', url: 'https://www.wondercv.com/xiaozhao/moodytiger-2027-campus-recruitment-19584-56d125/' },
+  { deadline: '2027-01-03', dateKey: '2027-01-03', kind: 'hard', urgent: 'none', isNew: false, company: '中国证券业协会', type: '行业自律/金融监管', role: '综合管理（人事/党务）、自律/行为/合规管理（7人，硕）', loc: '北京', batch: '27年校招', linkText: '官方网申', url: 'https://sac2027campus.zhaopin.com' },
+  { deadline: '2027-01-03', dateKey: '2027-01-03', kind: 'hard', urgent: 'none', isNew: false, company: '天银金融租赁股份有限公司', type: '国企控股/金融租赁', role: '客户经理岗（2人）、业务评审岗（1人，硕）', loc: '天津', batch: '27届校招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/tianyin-financial-leasing-tianjin-campus-2027-23366-93d093/' },
+  { deadline: '2027-01-03', dateKey: '2027-01-03', kind: 'hard', urgent: 'none', isNew: false, company: '中信期货有限公司北京分公司', type: '央企控股/金融期货', role: '第二批次校招业务与职能岗', loc: '北京', batch: '27届第二批', linkText: '高校公告', url: 'https://job.bucea.edu.cn/front/zwxx.jspa?xqzwId=24295&zpxxId=124850' },
+  { deadline: '2027-01-04 17:00', dateKey: '2027-01-04', kind: 'hard', urgent: 'none', isNew: false, company: '上海票据交易所', type: '央企金融基础设施', role: '经济金融类岗位（8人，硕）', loc: '上海', batch: '27年度校招', linkText: '官方公告', url: 'http://www.shcpe.com.cn/content/shcpe/news/announce.html?articleType=news-announce&articleId=WZ202612142132390321941286912' },
+  { deadline: '2027-01-04 18:00', dateKey: '2027-01-04', kind: 'hard', urgent: 'none', isNew: false, company: '上海黄金交易所及下属子公司', type: '央企金融基础设施', role: '交易所及国际中心综合/业务类（13人）', loc: '上海', batch: '27年度校招', linkText: '官方公告', url: 'https://www.sge.com.cn/gyjjs/rczp/10007706?sessionid=' },
+  { deadline: '2027-01-04', dateKey: '2027-01-04', kind: 'hard', urgent: 'none', isNew: false, company: '网联清算有限公司', type: '金融基础设施', role: '综合/业务/金融相关', loc: '北京/上海', batch: '27年度校招', linkText: '', url: '' },
+  { deadline: '2027-01-05', dateKey: '2027-01-05', kind: 'hard', urgent: 'none', isNew: false, company: '中国光大控股（含光大安石/嘉宝）', type: '央企/跨境资管', role: '投资管理、综合管理、光大安石运营管理（招商/经营分析/财务/人力）', loc: '香港/京/沪/渝/陕/江门', batch: '27年校招', linkText: '官方网申', url: 'https://campus.51job.com/everbright2027/job.html' },
+  { deadline: '2027-01-05', dateKey: '2027-01-05', kind: 'hard', urgent: 'none', isNew: true, company: '中国信科集团（烽火+大唐）', type: '央企/信息通信', role: '财务管理、人力资源等职能与通信科技岗', loc: '武汉/北京/上海/西安/东莞', batch: '27届校招', linkText: '官方网申', url: 'https://campus.51job.com/cict2027' },
+  { deadline: '2027-01-06', dateKey: '2027-01-06', kind: 'hard', urgent: 'none', isNew: false, company: '中国证券投资者保护基金有限责任公司', type: '证监会下属/监管', role: '调查研究岗、权益维护岗、综合文稿岗、财会（硕）', loc: '北京', batch: '27年校招', linkText: '证监会公告', url: 'https://www.csrc.gov.cn/csrc/c100082/c7677996/content.shtml' },
+  { deadline: '2027-01-08 24:00', dateKey: '2027-01-08', kind: 'hard', urgent: 'none', isNew: true, company: '中国建筑基础设施事业部', type: '央企/基建', role: '管培生等（硕士/博士）', loc: '杭州等', batch: '27届校招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/china-construction-infrastructure-2027-campus-recru-14804-b6c339/' },
+  { deadline: '2027-01-08 24:00', dateKey: '2027-01-08', kind: 'hard', urgent: 'none', isNew: true, company: '浙江省旅游投资集团', type: '省属国企/文旅康养', role: '集团管培生（2年轮岗，大旅游投资运营/人力资源服务/医疗健康管理，限硕士及以上）', loc: '杭州/浙江', batch: '27届管培生', url: 'https://job.lzu.edu.cn/html/74/article/2026/95159.html' },
+  { deadline: '2027-01-15', dateKey: '2027-01-15', kind: 'hard', urgent: 'none', isNew: true, company: 'EX.IO（NEO智能经济）', type: '金融科技/数字资产交易', role: '香港合规持牌数字资产交易平台27届第二阶段全职岗位（详见公告）', loc: '香港', batch: '27届第二阶段', url: 'https://career.cuhk.edu.cn/job/view/id/470351' },
+  { deadline: '2027-01-19*', dateKey: '2027-01-19', kind: 'hard', urgent: 'none', isNew: false, company: '友邦资讯科技 AIA Digital+', type: '外企/保险科技', role: '数字产品助理、数字化运营专员、数据分析师、UX/UI', loc: '上海/深圳/香港', batch: '27届秋招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/aia-digital-plus-2027-campus-shanghai-shenzhen-21715-22cb94/' },
+  { deadline: '2027-01-31', dateKey: '2027-01-31', kind: 'hard', urgent: 'none', isNew: false, company: '中国电建集团北京勘测设计研究院', type: '央企/能源基建', role: '综合/工程/职能类（硕博，筛选至1月31日）', loc: '北京', batch: '27届秋招', linkText: '官方公告', url: 'http://www.bhidi.com/col/col10127/art/2026/art_b9615884a96342c0811752ba7264e0d1.html' },
+  { deadline: '2027-03-31*', dateKey: '2027-03-31', kind: 'hard', urgent: 'none', isNew: true, company: '报喜鸟凤凰国际（寰羽计划）', type: '民企上市/国际品牌出海', role: '国际品牌管培生、跨境电商运营专员、多语种客户经理、国际买手助理、全球供应链协调员（15W–35W）', loc: '上海/温州/杭州/深圳/宁波/米兰', batch: '27届寰羽计划（滚动，汇总卡标1月9日）', url: 'https://www.wondercv.com/xiaozhao/baoxiniao-phoenix-international-2027-global-campus-20828-ec6e15/' },
+  { deadline: '2027-03', dateKey: '2027-03-31', kind: 'hard', urgent: 'none', isNew: false, company: '瓦特曼智能', type: '民企/工业AI', role: 'AI原生管培生（战略运营/供应链/财务/人力/项目，硕）', loc: '北京/长沙/产业基地', batch: '27届全球招聘', linkText: '公告页', url: 'https://finsight.work/jobExploration/annouDetails/15015' },
+  { deadline: '2027-06-30', dateKey: '2027-06-30', kind: 'hard', urgent: 'none', isNew: true, company: '涂鸦智能（新芽计划）', type: '美港股上市/AI云平台', role: 'AI产品经理、新能源产品经理、服务运营', loc: '杭州/深圳', batch: '27届校园招聘', url: 'https://www.wondercv.com/xiaozhao/tuya-2027-campus-hangzhou-shenzhen-20609-a7e59e/' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: true, company: '美团', type: '互联网/本地生活', role: 'AI产品运营岗、AI产品经理、智能商业分析师（BA/DS）（最多3志愿）', loc: '北京/上海/深圳等', batch: '27届校招/补录', linkText: '官方网申', url: 'https://zhaopin.meituan.com/web/campus' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: true, company: '蔚来汽车', type: '新能源车企', role: '营销域AI产品运营、数字化产品运营（业务运营管理）', loc: '上海/合肥等', batch: '27届校招/补录', linkText: '飞书网申', url: 'https://nio.jobs.feishu.cn' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: false, company: '灵犀互娱（阿里大文娱）', type: '互联网/游戏', role: 'AI搜索运营、游戏服务体验管理、游戏策划、市场、产品（共23岗）', loc: '上海/广州', batch: '27届校招', linkText: '官方网申', url: 'https://zhaopin.lingxigames.com/' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: false, company: '转转集团', type: '互联网/循环经济', role: '未来领军计划：产品经理（B/C端/搜索/数据）、用户/供给/体验运营、人力/公共事务管培', loc: '北京/深圳/海外', batch: '27届滚动', linkText: '官方网申', url: 'https://campus.zhuanzhuan.com/' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: false, company: '熊猫布布', type: '民企/母婴消费', role: '产品管培生、产品营销、渠道/电商运营、小红书内容营销管培生', loc: '广州', batch: '27届秋招', linkText: '', url: '' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '虎牙', type: '互联网/游戏直播', role: '产品经理（AIGC、营收）、产品运营（营收）', loc: '广州等', batch: '27届补录', linkText: '', url: '' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: 'TapTap（心动网络）', type: '互联网/游戏', role: '智能客服产品运营（不限专业，需熟悉AI工具工作流，邮箱直投）', loc: '上海静安', batch: '27届补录', linkText: '', url: '' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '群核科技（酷家乐）', type: '互联网/空间计算', role: 'AI产品运营（增长策略GTM，20k+）', loc: '杭州', batch: '27届补录', linkText: '', url: '' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '中国大地财产保险', type: '央企控股/保险', role: '产品开发、承保管理、理赔管理等', loc: '全国多地', batch: '27届秋招', linkText: '校招频道', url: 'https://jobs.51job.com/campus/caBGECY189AzoBZVY2XDg.html' },
+  { deadline: '招满即止', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '力维智联', type: '民企/AIoT', role: 'AI解决方案架构师及研发补录', loc: '深圳等', batch: '27届补录', linkText: '高校公告', url: 'https://job.lzu.edu.cn/html/74/article/2026/94977.html' },
+  { deadline: '最后一波', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: true, company: '优衣库（迅销集团）', type: '外企/快消零售', role: '2027全球供应链生产管培生（UMC，面向海外留学生）', loc: '上海/全国/海外', batch: '27届最后一波', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/uniqlo-umc-supply-chain-2027-21004-a3b4df/' },
+  { deadline: '秋招补录', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '扬腾创新', type: '民企/跨境出海汽配', role: 'Young Talent精英计划：市场营销/供应链/战略与产品开发/职能（最高20月年终）', loc: '福州/杭州/北京/深圳/香港/海外', batch: '27届秋招补录', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/yangteng-innovation-2027-campus-autumn-extra-22267-670fda/' },
+  { deadline: '秋招补录', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '宇通集团', type: '民企上市/商用车制造', role: '生产运营类、销售售后类、综合职能类', loc: '郑州', batch: '27届秋招补录', linkText: '官方网申', url: 'https://wecruit.hotjob.cn/SU64a37a4dbef57c3af71c2478/pb/index.html' },
+  { deadline: '秋招补录', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '富士康科技集团', type: '台资/电子制造', role: '工业互联网、职能、管理、市场类', loc: '全国多地', batch: '27届校招', linkText: '官方网申', url: 'https://foxconn.hotjob.cn/' },
+  { deadline: '秋招补录', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '源氏木语', type: '民企/新零售家居', role: '供应链/采购、品牌运营、新零售、物流管理管培生', loc: '上海/青岛胶州/全国', batch: '末班车补录', linkText: '官方网申', url: 'https://talent.yeswood.com/' },
+  { deadline: '秋招补录', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '奕斯伟材料', type: '民企/半导体材料', role: '采购、供应链、生产管理、财务', loc: '北京/武汉', batch: '27届秋招补录', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/eswin-materials-2027-campus-recruitment-13552-26b9d5/' },
+  { deadline: '秋招/持续', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '海信集团华东大区', type: '国企/家电科技', role: '营销经理、市场推广、营销培训', loc: '南京/上海/杭州/宁波/无锡', batch: '27届秋招', linkText: '官方网申', url: 'https://jobs.hisense.com' },
+  { deadline: '秋招/持续', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '双汇发展', type: '民企/食品制造', role: '物流类、综合类、视觉设计类、法律类管培生', loc: '全国30基地可选', batch: '27届秋招', linkText: '', url: '' },
+  { deadline: '秋招/持续', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '合景悠活集团', type: '上市/物业生活服务', role: '悠星生计划管培生（职能管理/经营管理/项目管理）', loc: '北京/上海/苏州/广州/南宁/成都', batch: '27届校招', linkText: '', url: '' },
+  { deadline: '滚动招聘', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '哈啰', type: '互联网/出行', role: '运营管培生（团队管理/车辆调度/资产保全/政企沟通）', loc: '北京/上海/杭州等23城', batch: '27届校招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/hello-2027-campus-operations-mt-23299-26ac8a/' },
+  { deadline: '滚动招聘', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '厦门跑红集团', type: '民企/美妆快消', role: 'POWERSTAR管培生（内容运营/产品/供应链/财分，本18–24W/硕21–28W）', loc: '厦门/杭州', batch: '27届校招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/paohong-group-2027-powerstar-mt-19707-f3efc9/' },
+  { deadline: '滚动招聘', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '厦门银行泉州分行', type: '金融/城商行', role: '分行综合类管培生、市场营销类', loc: '泉州', batch: '持续进行中', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/xiamen-bank-quanzhou-2027-campus-23333-eff75e/' },
+  { deadline: '滚动/持续', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '悠可集团', type: '民企/美妆电商', role: '达播/推广/小程序/活动/页面运营（专业不限）', loc: '杭州/上海', batch: '27届秋招', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/youke-group-2027-autumn-campus-hangzhou-shanghai-19077-8240a8/' },
+  { deadline: '滚动/持续', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '中山康方生物医药', type: '民企上市/生物医药', role: '财务管培生（营销财务BP/海外税/研发财务BP，8人）', loc: '中山翠亨', batch: '27届秋招', linkText: '', url: '' },
+  { deadline: '滚动/尾声', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '京东', type: '互联网/电商供应链', role: '2027新锐之星校招（运营/供应链/物流管理方向）', loc: '全国多地', batch: '27届秋招尾声', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/jd-xinruizhixing-2027-campus-recruitment-12697-cee4c3/' },
+  { deadline: '滚动/持续热招', dateKey: '', kind: 'rolling', urgent: 'none', isNew: true, company: '京东物流（JDS新星计划）', type: '互联网/物流供应链', role: 'JDS新星计划校招（物流规划与实施/供应链/运营方向，与TET管培生并行不冲突）', loc: '北京/杭州/合肥/郑州/南宁/成都/西安/兰州/全国', batch: '27届校招', url: 'https://www.wondercv.com/xiaozhao/jd-logistics-jds-2027-campus-23315-768143/' },
+  { deadline: '补录/尽快', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: true, company: '迪卡侬（中国）', type: '外企/消费零售', role: '零售门店运动部门经理、全渠道运动主管', loc: '全国', batch: '27届&26届秋招补录', url: 'https://www.wondercv.com/xiaozhao/decathlon-2027-autumn-retail-mt-20516-bc8d1c/' },
+  { deadline: '补录/急招', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: true, company: '拼多多（出海业务急招）', type: '互联网/跨境出海', role: '物流运营管培生、HR管培生（英语/波兰语）', loc: '肇庆/全国', batch: '27届秋招新开急招', url: 'https://www.wondercv.com/xiaozhao/pdd-global-logistics-hr-mt-2027-21006-360e29/' },
+  { deadline: '补录尾声', dateKey: '', kind: 'rolling', urgent: 'mid', isNew: false, company: '蒙牛乳业', type: '央企参股/快消乳业', role: '生产运营、供应链与物流、市场营销、职能支持', loc: '上海/北京/呼和浩特/天津', batch: '27届补录尾声', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/mengniu-2027-autumn-campus-recruit-21724-f82078/' },
+  { deadline: '待核实尾声', dateKey: '', kind: 'rolling', urgent: 'none', isNew: false, company: '卫龙美味', type: '民企上市/休闲食品', role: '销售管培生专项招聘', loc: '郑州/全国', batch: '27届专项', linkText: '公告页', url: 'https://www.wondercv.com/xiaozhao/weilong-2027-sales-management-trainee-20640-c7baf5/' }
+];
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
+}
+
+function getCountdownInfo(job) {
+  if (job.kind !== 'hard' || !job.dateKey) {
+    return { text: '先到先得，尽快投递', cls: job.urgent === 'mid' ? 'is-warn' : '' };
+  }
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const baseMidnight = todayMidnight >= new Date(2026, 11, 17) ? todayMidnight : new Date(2026, 11, 17);
+  const [y, m, d] = job.dateKey.split('-').map(Number);
+  const target = new Date(y, m - 1, d);
+  const diffDays = Math.round((target - baseMidnight) / 86400000);
+  if (diffDays < 0) return { text: '已过截止', cls: 'is-danger' };
+  if (diffDays === 0) return { text: '今日截止', cls: 'is-danger' };
+  if (diffDays <= 5) return { text: `距截止剩 ${diffDays} 天`, cls: 'is-danger' };
+  if (diffDays <= 14) return { text: `距截止剩 ${diffDays} 天`, cls: 'is-warn' };
+  return { text: `距截止约 ${diffDays} 天`, cls: '' };
+}
+
+function getDeadlineBadgeClass(job) {
+  if (job.urgent === 'high') return 'badge-danger';
+  if (job.urgent === 'mid') return 'badge-warn';
+  if (job.kind === 'rolling') return 'badge-ok';
+  return 'badge-neutral';
+}
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+function matchesFilter(job) {
+  if (activeFilter === 'new' && !job.isNew) return false;
+  if (activeFilter === 'hard' && job.kind !== 'hard') return false;
+  if (activeFilter === 'rolling' && job.kind !== 'rolling') return false;
+  if (activeFilter === 'dec' && !(job.kind === 'hard' && job.dateKey.startsWith('2026-12-'))) return false;
+  if (activeFilter === 'haslink' && !job.url) return false;
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    const hay = `${job.deadline} ${job.company} ${job.type} ${job.role} ${job.loc} ${job.batch}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function render() {
+  const filtered = JOBS.filter(matchesFilter);
+  const tbody = document.getElementById('tableBody');
+  const cards = document.getElementById('cardsWrap');
+  const empty = document.getElementById('emptyState');
+  const count = document.getElementById('resultCount');
+
+  count.textContent = `当前显示 ${filtered.length} / ${JOBS.length} 条记录`;
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    cards.innerHTML = '';
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  tbody.innerHTML = filtered.map(job => {
+    const cd = getCountdownInfo(job);
+    const bCls = getDeadlineBadgeClass(job);
+    const newBadge = job.isNew ? '<span class="tag-new">新增</span>' : '';
+    const linkHtml = job.url
+      ? `<a class="apply-link" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.linkText || '官方入口')} ↗</a>`
+      : `<span class="empty-cell">—</span>`;
+    return `
+      <tr>
+        <td class="col-deadline">
+          <span class="badge ${bCls}">${escapeHtml(job.deadline)}</span>
+          <span class="countdown ${cd.cls}">${escapeHtml(cd.text)}</span>
+        </td>
+        <td class="col-company">${escapeHtml(job.company)}${newBadge}</td>
+        <td class="col-type">${escapeHtml(job.type)}</td>
+        <td class="col-role">${escapeHtml(job.role)}</td>
+        <td class="col-loc">${escapeHtml(job.loc)}</td>
+        <td class="col-batch"><span class="badge badge-neutral">${escapeHtml(job.batch)}</span></td>
+        <td class="col-link">${linkHtml}</td>
+      </tr>
+    `;
+  }).join('');
+
+  cards.innerHTML = filtered.map(job => {
+    const cd = getCountdownInfo(job);
+    const bCls = getDeadlineBadgeClass(job);
+    const newBadge = job.isNew ? '<span class="tag-new">新增</span>' : '';
+    const cardState = job.urgent === 'high' ? 'is-urgent' : (job.urgent === 'mid' ? 'is-soon' : '');
+    const linkHtml = job.url
+      ? `<a class="apply-link" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.linkText || '官方入口')} ↗</a>`
+      : `<span class="empty-cell">暂无公开直链</span>`;
+    return `
+      <article class="job-card ${cardState}">
+        <div class="card-top">
+          <div class="card-co">${escapeHtml(job.company)}${newBadge}</div>
+          <span class="badge ${bCls}">${escapeHtml(job.deadline)}</span>
+        </div>
+        <div class="card-meta">
+          <span>${escapeHtml(job.type)}</span>
+          <span>·</span>
+          <span>${escapeHtml(job.loc)}</span>
+          <span>·</span>
+          <span>${escapeHtml(job.batch)}</span>
+        </div>
+        <div class="card-role">${escapeHtml(job.role)}</div>
+        <div class="card-foot">
+          <span class="countdown ${cd.cls}" style="margin:0">${escapeHtml(cd.text)}</span>
+          ${linkHtml}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  render();
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  const current = root.getAttribute('data-theme');
+  if (current === 'dark') {
+    root.setAttribute('data-theme', 'light');
+  } else if (current === 'light') {
+    root.setAttribute('data-theme', 'dark');
+  } else {
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', prefersDark ? 'light' : 'dark');
+  }
+});
+
+render();
+</script>
+</body>
+</html>
